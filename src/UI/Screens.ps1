@@ -226,7 +226,7 @@ function Show-Help {
     Write-Host ''
     Write-Note 'No administrator rights needed. Every change is backed up under _UE4SS-Helper\Backups in the game folder and undone if it fails.'
     Write-Heading 'Credits'
-    Write-Host 'By ZdradaKali (GitHub) / Yani Neco (Steam) / hess_ch (Discord).'
+    Write-Host 'By ZdradaKali (GitHub) / Yani Neco (Steam) / sato.yaniko (Discord).'
     Write-Host 'Three names, still the same asshole.' -ForegroundColor DarkMagenta
     Write-Host "Official download: $($script:ProjectUrl)" -ForegroundColor Green
     Write-Host 'Copies from anywhere else are unverified and may have been modified.' -ForegroundColor Yellow

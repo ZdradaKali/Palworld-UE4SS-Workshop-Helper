@@ -29,7 +29,7 @@ function Select-HelperTarget {
 function Write-HomeHeader {
     param([object]$Target)
     Write-Host "$($script:HelperName) v$($script:HelperVersion)" -ForegroundColor Cyan
-    Write-Host 'By ZdradaKali (GitHub) / Yani Neco (Steam) / hess_ch (Discord)' -ForegroundColor DarkMagenta
+    Write-Host 'By ZdradaKali (GitHub) / Yani Neco (Steam) / sato.yaniko (Discord)' -ForegroundColor DarkMagenta
     Write-Host ''
     Write-Host "Managing: $($Target.Label)" -ForegroundColor White
     Write-Note "          $($Target.Root)"

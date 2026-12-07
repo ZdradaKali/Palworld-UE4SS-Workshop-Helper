@@ -100,4 +100,4 @@ CI runs the tests on Windows PowerShell 5.1 for every push and pull request. Pus
 
 ## Credits
 
-Original scripts and helpers by ZdradaKali (GitHub) / Yani Neco (Steam) / hess_ch (Discord). UE4SS by the [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) team.
+Original scripts and helpers by ZdradaKali (GitHub) / Yani Neco (Steam) / sato.yaniko (Discord). UE4SS by the [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) team.
