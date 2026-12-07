@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test and build
+        shell: powershell
+        run: |
+          Install-Module Pester -MinimumVersion 5.5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Import-Module Pester -MinimumVersion 5.5.0
+          $config = New-PesterConfiguration
+          $config.Run.Path = 'tests'
+          $config.Run.Exit = $true
+          Invoke-Pester -Configuration $config
+          .\build\Build.ps1
+          (Get-FileHash dist\Palworld-UE4SS-Helper.cmd -Algorithm SHA256).Hash | Out-File -Encoding ascii dist\Palworld-UE4SS-Helper.cmd.sha256
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create "${{ github.ref_name }}" dist/Palworld-UE4SS-Helper.cmd dist/Palworld-UE4SS-Helper.cmd.sha256 --title "${{ github.ref_name }}" --generate-notes
