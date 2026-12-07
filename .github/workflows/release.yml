@@ -1,6 +1,10 @@
 name: Release
 
+# Publish a release from the GitHub website (Releases > Draft a new release, new tag v3.x.y),
+# or push a v* tag. Either way the tests run, then the built CMD file and its SHA-256 are attached.
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*']
 
@@ -25,8 +29,12 @@ jobs:
           .\build\Build.ps1
           (Get-FileHash dist\Palworld-UE4SS-Helper.cmd -Algorithm SHA256).Hash | Out-File -Encoding ascii dist\Palworld-UE4SS-Helper.cmd.sha256
 
-      - name: Publish release
+      - name: Attach files to the release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
         shell: pwsh
-        run: gh release create "${{ github.ref_name }}" dist/Palworld-UE4SS-Helper.cmd dist/Palworld-UE4SS-Helper.cmd.sha256 --title "${{ github.ref_name }}" --generate-notes
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $env:TAG --title $env:TAG --generate-notes }
+          gh release upload $env:TAG dist/Palworld-UE4SS-Helper.cmd dist/Palworld-UE4SS-Helper.cmd.sha256 --clobber

@@ -96,7 +96,7 @@ Install-Module Pester -MinimumVersion 5.5 -Scope CurrentUser
 Invoke-Pester tests
 ```
 
-CI runs the tests on Windows PowerShell 5.1 for every push and pull request. Pushing a `v*` tag publishes a release with the built CMD file and its SHA-256.
+CI runs the tests on Windows PowerShell 5.1 for every push and pull request. Publishing a release on GitHub with a new `v*` tag (or pushing such a tag) attaches the built CMD file and its SHA-256.
 
 ## Credits
 
